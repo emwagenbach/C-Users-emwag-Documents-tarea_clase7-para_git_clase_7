@@ -1,0 +1,24 @@
+version: 2
+models:
+  - name: fct_daily_sales
+    columns:
+      - name: date
+        tests:
+          - not_null # Genérico 1
+          - unique   # Genérico 2
+          - dbt_expectations.expect_column_to_exist # Expectation 1
+  - name: obt_orders_enriched
+    columns:
+      - name: order_id
+        tests:
+          - not_null # Genérico 3
+          - unique   # Genérico 4
+      - name: price_usd
+        tests:
+          - not_null # Genérico 5
+          - dbt_expectations.expect_column_values_to_be_between: # Expectation 2
+              min_value: 0
+      - name: order_tier
+        tests:
+          - dbt_expectations.expect_column_values_to_be_in_set: # Expectation 3
+              value_set: ['High Value', 'Medium Value', 'Low Value']
